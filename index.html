@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Home Bakery</title>
+
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #2e2424;
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+/* Navbar */
+header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 10px 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #3b2f2f;
+  border-radius: 12px;
+  margin: 0 30px;
+  padding: 12px 25px;
+  color: ff66b2;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo img {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+}
+
+.logo span{
+  color:#d63384;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffb07c;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ff66b2;
+}
+
+.order-btn {
+  background: #ff66b2;
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.order-btn:hover {
+  background: #ffb07c;
+  color: #3b2f2f !important;
+  transform: scale(1.05);
+}
+
+/* Hamburger Menu */
+.menu-icon {
+  display: none;
+  font-size: 30px;
+  color: #ffb07c;
+  cursor: pointer;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #3b2f2f;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 0;
+    border-radius: 0 0 12px 12px;
+    display: none;
+  }
+
+  #menu-toggle:checked + .menu-icon + .nav-links {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+
+/* Home Section */
+.home {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url('https://thenymelrosefamily.com/wp-content/uploads/2025/01/buttercream-cake-ideas-41.jpg') no-repeat center center/cover;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(43, 24, 24, 0.65);
+  z-index: 1;
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 0 20px;
+  margin-top: 80px;
+}
+
+
+
+.home-content p {
+  color: #ffffff;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.browse-btn {
+  display: inline-block;
+  background: linear-gradient(to right, #ff66b2, #ffb07c);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.browse-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .home-content h1 {
+    font-size: 2.2rem;
+  }
+  .home-content p {
+    font-size: 1rem;
+  }
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 80px 20px;
+  background: #2e2424;
+}
+
+.feature-card {
+  
+  backdrop-filter: blur(5px);
+  border-radius: 15px;
+  padding: 30px 20px;
+  text-align: center;
+  flex: 1 1 250px;
+  max-width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+}
+
+.feature-card .icon img,
+.feature-card .ico img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 15px;
+  border-radius: 100px;
+}
+
+.feature-card h2 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  color: #d2b48c;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Featured Products Section */
+.featured-products {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #2e2424;
+}
+
+
+
+.product-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.product-card {
+  background: #ffffff;
+  border-radius: 15px;
+  width: 300px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.product-card h3 {
+  font-size: 1.4rem;
+  color: #3b2f2f;
+  margin-bottom: 5px;
+}
+
+.product-card .price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ff9966;
+  margin-bottom: 10px;
+}
+
+.product-card p {
+  font-size: 1rem;
+  color: #5a4d4d;
+  margin-bottom: 20px;
+}
+
+/* WhatsApp Button */
+.order-btn {
+  display: inline-block;
+  background-color: #ffb07c;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.order-btn:hover {
+  background-color: #ff9966;
+  transform: scale(1.05);
+}
+
+/* View All Products Button */
+.view-all-btn {
+  display: inline-block;
+  margin-top: 50px;
+  border: 2px solid #ffb07c;
+  color: #ffb07c;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  background-color: transparent;
+  transition: 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.view-all-btn:hover {
+  background-color: rgba(255, 176, 124, 0.2);
+  transform: scale(1.05);
+}
+
+.view-all-btn .arrow {
+  margin-left: 10px;
+  font-weight: bold;
+  transition: margin-left 0.3s;
+}
+
+.view-all-btn:hover .arrow {
+  margin-left: 20px;
+}
+
+/* Testimonials Section */
+.testimonials {
+  background-color: #2e2424;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+
+
+.testimonial-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: #3b2f2f;
+  color: #fff;
+  border-radius: 15px;
+  padding: 30px 25px;
+  width: 300px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.testimonial-card .stars {
+  color: #ffb07c;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+}
+
+.testimonial-card p {
+  font-size: 1rem;
+  color: #f4e3d7;
+  margin-bottom: 15px;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.testimonial-card h3 {
+  color: #ffb07c;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+/* Order Section */
+.order-section {
+  background: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1920&q=80') no-repeat center/cover;
+  text-align: center;
+  padding: 100px 20px;
+  color: #fff;
+  position: relative;
+}
+
+.order-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.order-section h2,
+.order-section p,
+.order-buttons {
+  position: relative;
+  z-index: 1;
+}
+
+
+.order-section p {
+  font-size: 1.1rem;
+  max-width: 650px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.order-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.order-buttons .btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.contact-btn {
+  background: linear-gradient(90deg, #ffb6b9, #ffd3b6);
+  color: white;
+  border: none;
+}
+
+.contact-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-3px);
+}
+
+.whatsapp-btn {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+}
+
+.whatsapp-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-3px);
+}
+
+/* Footer */
+.footer {
+  background-color: #d2b48c;
+  color: #3b2f2f;
+  padding: 60px 20px 20px 20px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  flex: 1 1 250px;
+}
+
+.footer-column h3 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: #3b2f2f;
+}
+
+.footer-column p, 
+.footer-column li, 
+.footer-column a {
+  font-size: 1rem;
+  color: #3b2f2f;
+  text-decoration: none;
+  line-height: 1.6;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a:hover {
+  color: #ff66b2;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.social-icons img {
+  width: 35px;
+  height: 35px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.1);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid rgba(59,47,47,0.3);
+  padding-top: 15px;
+  font-size: 0.9rem;
+  color: #3b2f2f;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .product-card {
+    width: 90%;
+  }
+
+  .testimonial-card {
+    width: 90%;
+  }
+}
+/* Gradient Buttons (Dark Pink → Peach) */
+.browse-btn,
+.contact-btn,
+.feature-card .order-btn.gradient-btn {
+  background: linear-gradient(90deg, #d63384, #ffb07c); /* dark pink to peach */
+  color: white;
+  border: none;
+}
+
+.browse-btn:hover,
+.contact-btn:hover,
+.feature-card .order-btn.gradient-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+/* Peach Buttons (Solid Peach) */
+.order-btn,
+.feature-card .order-btn {
+  background-color: #ffb07c; /* uniform peach */
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.order-btn:hover,
+.feature-card .order-btn:hover {
+  background-color: #ffa15c; /* slightly darker peach on hover */
+  transform: scale(1.05);
+}
+
+/* View All Products Button (Peach border, transparent) */
+.view-all-btn {
+  display: inline-block;
+  margin-top: 50px;
+  border: 2px solid #ffb07c; /* same peach color */
+  color: #ffb07c;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  background-color: transparent;
+  transition: 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.view-all-btn:hover {
+  background-color: rgba(255, 176, 124, 0.2);
+  transform: scale(1.05);
+}
+/* Dark Peach Color for WhatsApp Order Buttons and Navbar Order Link */
+.order-btn {
+  background-color: #fa8c3d; /* Dark Peach */
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.order-btn:hover {
+  background-color: #d87e34; /* Slightly darker on hover */
+  transform: scale(1.05);
+}
+
+/* Apply dark peach to nav order link */
+.nav-links .order-btn {
+  background-color: #fa8c3d; /* Dark Peach */
+}
+
+.nav-links .order-btn:hover {
+  background-color: #d87e34;
+  color: #fff !important;
+}
+/* Add this to your CSS */
+.hidden-section {
+  display: none !important;
+}
+.hidden-section {
+  display: none !important;
+}
+
+/* Home Section Heading */
+.home-content h1 {
+  font-size: 4.1rem;
+  font-weight: 700;
+  color: #ff66b2; /* fallback solid color instead of gradient */
+  margin-bottom: 20px;
+}
+
+/* Featured Products Heading */
+.featured-products h2 {
+  font-size: 2.5rem;
+  color: #ffb6b9; /* solid fallback color */
+  font-weight: 700;
+}
+
+/* Order Section Heading */
+.order-section h2 {
+  font-size: 2.5rem;
+  color: #ffb6b9; /* solid fallback */
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Contact Section Heading */
+#contact-section h2 {
+  font-size:2.5rem;
+  color:#ffb6b9; /* solid fallback */
+  margin-bottom:30px;
+}
+
+/* Contact Section */
+.contact-section {
+  padding: 80px 20px;
+  background: #3b2f2f;
+  color: #fff;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: 2.5rem;
+  color: #ffb6b9;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.contact-form {
+  background: #2e2424;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #5a4d4d;
+  color: #000;
+  font-size: 1rem;
+}
+
+.send-btn {
+  padding: 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff66b2, #ffb07c);
+  color: #fff;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.send-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.contact-info {
+  background: #2e2424;
+  padding: 30px;
+  border-radius: 15px;
+  width: 300px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  text-align: left;
+}
+
+.contact-info h3 {
+  color: #ffb6b9;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbD5LGPjBjimpzTQq8mm03nlsXNF79cGZCzA&s" alt="Bakery Logo">
+        <span class="logo-text">Sweet Home Bakery</span>
+      </div>
+
+      <input type="checkbox" id="menu-toggle">
+      <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" id="contact-btn">Contact</a></li>
+        <li><a href="#order" class="order-btn">Order Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section class="home" id="home">
+    <div class="overlay"></div>
+    <div class="home-content">
+      <h1>Handcrafted Sweetness, Baked with Love</h1>
+      <p>Discover our delecious range of homemade cakes, cupcakes, cookies, sweet and brownies for you special occasions.</p>
+      <a href="#products" class="browse-btn">Browse Products →</a>
+    </div>
+  </section>
+
+  <section class="features">
+  <div class="feature-card">
+    <div class="icon">
+      <img src="https://purepng.com/public/uploads/large/heart-icon-y1k.png" alt="Heart Icon">
+    </div>
+    <h2>Made with Love</h2>
+    <p>Write your text here about how your bakery treats are made with love and care.</p>
+  </div>
+
+  <div class="feature-card">
+    <div class="ico">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYFX1heoo7LdZVXjYBC6xvsBlHu5q63HD5DA&s" alt="Clock Icon">
+    </div>
+    <h2>Fresh Daily</h2>
+    <p>Write your text here about how your products are freshly baked every day.</p>
+  </div>
+
+  <div class="feature-card">
+    <div class="ico">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm_cbyTZLDfknKaMLwRg29bfVxAHl5a3pZJQ&s" alt="Cart Icon">
+    </div>
+    <h2>Custom Orders</h2>
+    <p>Write your text here about how customers can place custom orders tailored to their taste.</p>
+  </div>
+</section>
+<section class="featured-products">
+  <h2>Our Featured Products</h2>
+
+  <div class="product-container">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Chocolate Cake">
+      <h3>Chocolate Cake</h3>
+      <p class="price">Rs. 1200</p>
+      <p>Rich, moist chocolate cake topped with creamy frosting.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="featured-whatsapp-btn">Order via WhatsApp</a>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80" alt="Cupcakes">
+      <h3>Vanilla Cupcakes</h3>
+      <p class="price">Rs. 800</p>
+      <p>Soft vanilla cupcakes baked fresh with love every morning.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="featured-whatsapp-btn">Order via WhatsApp</a>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNTjhLb0kqAuODzLz0340QiPggyhH971P5Ag&s" alt="Cookies">
+      <h3>Butter Cookies</h3>
+      <p class="price">Rs. 600</p>
+      <p>Golden butter cookies perfect for sharing with loved ones.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="featured-whatsapp-btn">Order via WhatsApp</a>
+    </div>
+  </div>
+
+  <a href="#" class="view-all-btn">
+    View All Products <span class="arrow">→</span>
+  </a>
+</section>
+<section class="testimonials">
+  <h2>What Our Customers Say</h2>
+
+  <!-- Testimonials Container -->
+  <div class="testimonial-container">
+    <!-- Card 1 -->
+    <div class="testimonial-card">
+      <div class="stars">★★★★☆</div>
+      <p>"The chocolate cake was absolutely delicious! It was moist and beautifully decorated. I’ll definitely order again!"</p>
+      <h3>- Ayesha Khan</h3>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="testimonial-card">
+      <div class="stars">★★★★☆</div>
+      <p>"I love how fresh everything tastes. The cupcakes were soft, fluffy, and full of flavor. Highly recommend!"</p>
+      <h3>- Ahmed Raza</h3>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="testimonial-card">
+      <div class="stars">★★★★☆</div>
+      <p>"Their custom orders are the best! I asked for a themed birthday cake, and it turned out even better than I imagined."</p>
+      <h3>- Sara Malik</h3>
+    </div>
+  </div>
+</section>
+<section class="order-section">
+  <h2>Ready to Order?</h2>
+  <p>
+    Craving something sweet and fresh? Place your order now and enjoy our delicious treats made with love and premium ingredients.
+  </p>
+  
+  <div class="order-buttons">
+    <a href="#" class="btn contact-btn" id="contact-btn-2">Contact Us →</a>
+    <a href="#" class="btn whatsapp-btn">WhatsApp Us</a>
+  </div>
+</section>
+<!-- Our Products Section -->
+<section id="our-products" class="featured-products hidden-section">
+  <a href="#" id="back-home" class="view-all-btn">
+    ← Back to Home
+  </a>
+  <h2>Our Products</h2>
+
+  <div class="product-container">
+    <!-- Product Cards 1-10 -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Chocolate Cake">
+      <h3>Chocolate Cake</h3>
+      <p class="price">Rs. 1200</p>
+      <p>Rich, moist chocolate cake topped with creamy frosting.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-1in2vY-ka8AVk9bKs0lqQ5iLMioX2RQrOJ_1C5dQXa69KLChXbG0APcgZMpB6QF-Rck&usqp=CAU" alt="Vanilla Cupcakes">
+      <h3>Vanilla Cupcakes</h3>
+      <p class="price">Rs. 800</p>
+      <p>Soft vanilla cupcakes baked fresh with love every morning.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS460drBuVvkrNpfLMIoHWpk3BuKKB5S-N-0tuEAUkAIRrq5v4v8PEXIJ4oCRgD0cuapzU&usqp=CAU" alt="Butter Cookies">
+      <h3>Butter Cookies</h3>
+      <p class="price">Rs. 600</p>
+      <p>Golden butter cookies perfect for sharing with loved ones.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1FOLOcq-vKDf1u19CfQvDDbRCmlUsuVwsSqwx-5Kih6Ae33jZ82Tj9IhjTfXD7QxAKuE&usqp=CAU" alt="Strawberry Cake">
+      <h3>Strawberry Cake</h3>
+      <p class="price">Rs. 1300</p>
+      <p>Delicious layered cake with fresh strawberries and cream.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcpVnyz81mJgfo3LHDuKSjuqEZEjxBEoZ_6b0VMdVXQE5jSX5YtXX61cJxX_qqu5fSQEw&usqp=CAU" alt="Lemon Tart">
+      <h3>Lemon Tart</h3>
+      <p class="price">Rs. 700</p>
+      <p>Fresh lemon tart with a crispy crust and tangy filling.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://bakewithzoha.com/wp-content/uploads/2024/09/red-velvet-cake-featured-1.jpg" alt="Red Velvet Cake">
+      <h3>Red Velvet Cake</h3>
+      <p class="price">Rs. 1400</p>
+      <p>Classic red velvet cake with cream cheese frosting.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl0InOqiw_Gm6UeeaHmK4rCkyT1B8zuQ8P9TvMCVMWSXTRBJrX6R4ri0Yf144Dc-P_Po4&usqp=CAU" alt="Carrot Cake">
+      <h3>Carrot Cake</h3>
+      <p class="price">Rs. 1100</p>
+      <p>Moist carrot cake with walnuts and cream cheese frosting.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT00SplZ1CYs-ZyNykDHzBDIUXGVG6r2ZTCkq3YcLalsprl8n7kvNOmi9fEfjjx9uWxYRA&usqp=CAU" alt="Chocolate Cupcakes">
+      <h3>Chocolate Cupcakes</h3>
+      <p class="price">Rs. 850</p>
+      <p>Rich chocolate cupcakes with chocolate ganache topping.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStSz_63DGBQvKRxBkpnzGPly3Ptv4xru_ILySVJPYauH4bBzxaX3LTWmczPz3ZgS7VIyM&usqp=CAU" alt="Blueberry Muffins">
+      <h3>Blueberry Muffins</h3>
+      <p class="price">Rs. 750</p>
+      <p>Soft muffins loaded with fresh blueberries.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+
+    <div class="product-card">
+      <img src="https://www.allrecipes.com/thmb/DHosjm3NundSDP1q6wWEEECYwr8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/8419-easy-sour-cream-cheesecake-DDMFS-beauty-4x3-BG-2747-44b427d330aa41aa876269b1249698a0.jpg" alt="Cheesecake">
+      <h3>Cheesecake</h3>
+      <p class="price">Rs. 1500</p>
+      <p>Classic creamy cheesecake with a buttery graham cracker crust.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="order-btn" id="hidden-products-contact-btn">Order via WhatsApp</a>
+    </div>
+  </div>
+</section>
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <h2>Contact Us</h2>
+
+  <div class="contact-container">
+    <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="6cf2021d-4f9a-46da-8199-8a397a632b89">
+      <input type="text" placeholder="Your Name" name="name" required>
+      <input type="email" placeholder="Your Email"  name="name" required>
+      <input type="text" placeholder="Subject"  name="name" required>
+      <textarea placeholder="Your Message" rows="6"  name="name" required></textarea>
+      <button type="submit" class="send-btn">Send Message</button>
+    </form>
+
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <p><strong>Phone:</strong> 0300-1234567</p>
+      <p><strong>Email:</strong> sweethomebakery@gmail.com</p>
+      <p><strong>Location:</strong> Lahore, Pakistan</p>
+      <p><strong>Whatsapp:</strong> +923123456789</p>
+    </div>
+  </div>
+</section>
+
+<!--footer section-->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- About Section -->
+    <div class="footer-column">
+      <h3>About Our Bakery</h3>
+      <p>
+        At Sweet Home Bakery, we bring you freshly baked treats every day —
+        crafted with love, premium ingredients, and a passion for perfection.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Our Products</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-column">
+      <h3>Contact</h3>
+      <p><i class="fa-solid fa-location-dot"></i> 123 Bakery Street, Lahore, Pakistan</p>
+      <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fa-solid fa-envelope"></i> info@sweethomebakery.com</p>
+    </div>
+
+    <!-- Follow Us -->
+    <div class="footer-column">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Sweet Home Bakery. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+  // JS for showing/hiding Our Products section
+  const navbarProducts = document.querySelectorAll('.nav-links a[href="#products"]');
+  const viewAllBtns = document.querySelectorAll('.view-all-btn, .browse-btn');
+  const backHomeBtn = document.getElementById('back-home');
+  const ourProductsSection = document.getElementById('our-products');
+
+  const sectionsToHide = Array.from(document.querySelectorAll('section')).filter(sec => sec.id !== 'our-products');
+
+  function showOurProducts() {
+    sectionsToHide.forEach(sec => sec.classList.add('hidden-section'));
+    ourProductsSection.classList.remove('hidden-section');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function backToHome() {
+    sectionsToHide.forEach(sec => sec.classList.remove('hidden-section'));
+    ourProductsSection.classList.add('hidden-section');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  navbarProducts.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      showOurProducts();
+    });
+  });
+
+  viewAllBtns.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      showOurProducts();
+    });
+  });
+
+  backHomeBtn.addEventListener('click', e => {
+    e.preventDefault();
+    backToHome();
+  });
+  
+
+  // ================================
+// Sections to hide/show
+// ================================
+const mainSections = [
+  document.querySelector('.home'),
+  document.querySelector('.features'),
+  document.querySelector('.featured-products'),
+  document.querySelector('.testimonials'),
+  document.querySelector('.order-section'),
+  document.querySelector('.our-products-section') // if exists
+];
+// contact section
+  const contactSection = document.getElementById("contact-section");
+  const home = document.getElementById("home");
+  const ourProducts = document.getElementById("our-products");
+
+  const navContactBtn = document.getElementById("contact-btn");
+  const orderContactBtn = document.getElementById("contact-btn-2");
+
+  function showContact() {
+    contactSection.classList.remove("hidden-section");
+    home.classList.add("hidden-section");
+    ourProducts.classList.add("hidden-section");
+    window.scrollTo(0, 0);
+  }
+
+  navContactBtn.addEventListener("click", showContact);
+  orderContactBtn.addEventListener("click", showContact);
+showContact();
+
+
+</script>
+
+
+
+
+
+</body>
+</html>
